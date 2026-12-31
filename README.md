@@ -1,15 +1,21 @@
 # Novel Audit CN · 中文小说审计工具
 
-A local, read-only chapter checker for Chinese manuscripts. No cloud, no API keys.
+A local, read-only chapter checker for Chinese manuscripts.
 
-交稿前，找出缺章、重复编号、误贴的相同正文和异常篇幅。只用 Python 3.10+ 标准库，文件留在本机。
+交稿前扫描章节目录，找出漏章、重复正文和篇幅异常。稿件只在本机读取。
+
+![第 2 章缺失。第 3、4 章各有 4 个非空白字符，去掉标题后正文完全相同。](assets/novel-audit-cn.png)
+
+第 2 章缺失。第 3、4 章各有 4 个非空白字符，去掉标题后正文完全相同。
+
+## 快速体验
+
+Python 3.10+，仅使用标准库。
 
 ~~~sh
 python audit.py examples/chapters --outlines examples/outlines --min 10 --max 30
 python -m unittest -v
 ~~~
-
-示例刻意漏掉第 2 章，第 3、4 章的标题不同但正文相同，且都只有 4 个字符。程序会列出问题，不修改文件。
 
 ## 检查自己的书
 
@@ -22,3 +28,7 @@ python audit.py "我的章节" --start 11 --end 20 --min 2500 --max 4000 --json
 - start 和 end 指定检查缺号的区间，不过滤其他文件。默认从 1 到最大章号。
 - 可选 --outlines 指向同样编号的大纲目录。识别「字数目标：2800」等文本，列出实际差值，以及大纲和稿件缺失情况。目标仅供参考，不评价情节一致性。
 - --strict 在发现问题时以 1 退出。输入错误返回 2。JSON 含文件名，分享前请检查隐私。
+
+## License · 许可
+
+[MIT](LICENSE) © 2026 likoua. 可用于个人与商业项目，允许修改和再分发。复制或分发本软件或其实质性部分时，请保留版权及许可声明。
